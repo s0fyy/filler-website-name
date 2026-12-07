@@ -1,0 +1,13 @@
+runSite.bat
+
+# Ignores the Python Compile stuff
+.compiled/
+compiled/
+tools/
+
+### VS Code
+.vscode/*
+
+# Local history which shouldn't be shared.
+.history
+.ionide

@@ -1,0 +1,13 @@
+<main>
+  <article class="post">
+    <hgroup>
+      <h1>{{ title }}</h1>
+      <p class="meta">{{ read_time }} read - Published on: {{ date_slash }} by {{ writer }}</p>
+    </hgroup>
+    {{ toc_html }}
+    <div class="blog-post">
+      {{ body_html }}
+    </div>
+  </article>
+  <nav class="post-nav">{{ nav_html }}</nav>
+</main>
