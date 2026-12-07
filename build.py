@@ -16,7 +16,7 @@ from markupsafe import Markup, escape
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "compiled"
 
-SITE_URL = "https://queer-engine.github.io/website"
+SITE_URL = "https://github.com/s0fyy/filler-website-name"
 
 SITE = {
     "site_url": SITE_URL,
@@ -64,7 +64,7 @@ def render(template, /, **context):
 
 def write_page(dest, template, page_title, site, /, **context):
     depth = len(Path(dest).parent.parts)
-    root = "../" * depth or "./"
+    root = f"{SITE_URL}/" if dest == "404.html" else "../" * depth or "./"
 
     page_context = {
         **site,
