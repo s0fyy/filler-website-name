@@ -62,9 +62,10 @@ def render(template, /, **context):
     return env.get_template(template).render(**context)
 
 
-def write_page(dest, template, page_title, site, /, **context):
-    depth = len(Path(dest).parent.parts)
-    root = "../" * depth or "./"
+def write_page(dest, template, page_title, site, /, root=None, **context):
+    if root is None:
+        depth = len(Path(dest).parent.parts)
+        root = "../" * depth or "./"
 
     page_context = {
         **site,
@@ -372,7 +373,7 @@ def build_site():
 
     write_page("index.html", "home.html", "Queer Engine", site, credits_html=credits)
 
-    write_page("404.html", "404.html", "Queer Engine", site, credits_html=credits)
+    write_page("404.html", "404.html", "Queer Engine", site, root="", credits_html=credits)
 
     writers = sorted({
         writer
