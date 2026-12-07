@@ -1,7 +1,7 @@
 ---
 title: test
 date: 2026-12-07
-slug: test
+slug: testButCooler
 writer: Noodle
 ---
 
