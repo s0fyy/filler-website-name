@@ -64,8 +64,7 @@ def render(template, /, **context):
 
 def write_page(dest, template, page_title, site, /, **context):
     depth = len(Path(dest).parent.parts)
-    RAWSITE_URL = SITE_URL.replace("github.com", "raw.githubusercontent.com")
-    root = f"{RAWSITE_URL}/refs/heads/gh-pages/" if dest == "404.html" else "../" * depth or "./"
+    root = f"{SITE_URL}/" if dest == "404.html" else "../" * depth or "./"
 
     page_context = {
         **site,
