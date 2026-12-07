@@ -7,30 +7,6 @@
   <title>{{ page_title }}</title>
   <meta property="og:title" content="{{ page_title }}">
   <meta property="og:image" content="{{ site_url }}/logo.png">
-  
-  <script>
-    if ("{{ root }}" === "runtime") {
-      const root = "../".repeat(
-        Math.max(
-          0,
-          location.pathname.split("/").filter(Boolean).length - 2
-        )
-      );
-
-      document.querySelectorAll("#replaceRoot").forEach(element => {
-        for (const attribute of ["href", "src"]) {
-          const value = element.getAttribute(attribute);
-
-          if (value) {
-            element.setAttribute(attribute, value.replace("runtime", root));
-          }
-        }
-
-        element.removeAttribute("id");
-      });
-    }
-  </script>
-
   <link id="replaceRoot" rel="icon" href="{{ root }}icon.png">
   <link id="replaceRoot" rel="stylesheet" href="{{ root }}scripts/theme.css">
   <link id="replaceRoot" rel="stylesheet" href="{{ root }}scripts/mediaplayer.css">
@@ -61,4 +37,24 @@
   <script id="replaceRoot" src="{{ root }}scripts/blogbase.js"></script>
   <script id="replaceRoot" src="{{ root }}scripts/mediaplayer.js"></script>
 </body>
+
+<script>
+  if ("{{ root }}" === "runtime") {
+    const root = "../".repeat(
+      Math.max(0, location.pathname.split("/").filter(Boolean).length - 2)
+    );
+
+    document.querySelectorAll("#replaceRoot").forEach(element => {
+      for (const attribute of ["href", "src"]) {
+        const value = element.getAttribute(attribute);
+
+        if (value) {
+          element.setAttribute(attribute, value.replace("runtime", root));
+        }
+      }
+
+      element.removeAttribute("id");
+    });
+  }
+</script>
 </html>
