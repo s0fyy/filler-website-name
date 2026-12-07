@@ -3,7 +3,6 @@ import json
 import re
 import shutil
 import textwrap
-from urllib.parse import urlparse
 from pathlib import Path
 
 import frontmatter
@@ -18,7 +17,6 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "compiled"
 
 SITE_URL = "https://github.com/s0fyy/filler-website-name"
-BASE_PATH = urlparse(SITE_URL).path.rstrip("/") + "/"
 
 SITE = {
     "site_url": SITE_URL,
@@ -64,10 +62,9 @@ def render(template, /, **context):
     return env.get_template(template).render(**context)
 
 
-def write_page(dest, template, page_title, site, /, root=None, **context):
-    if root is None:
-        depth = len(Path(dest).parent.parts)
-        root = "../" * depth or "./"
+def write_page(dest, template, page_title, site, /, **context):
+    depth = len(Path(dest).parent.parts)
+    root = "../" * depth or "./"
 
     page_context = {
         **site,
@@ -375,7 +372,7 @@ def build_site():
 
     write_page("index.html", "home.html", "Queer Engine", site, credits_html=credits)
 
-    write_page("404.html", "404.html", "Queer Engine", site, root=BASE_PATH, credits_html=credits)
+    write_page("404.html", "404.html", "Queer Engine", site, credits_html=credits)
 
     writers = sorted({
         writer
