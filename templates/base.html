@@ -16,13 +16,13 @@
 
   <div class="wrap">
     <nav class="site-nav">
-      <a class="brand" href="{{ root }}index.html">Queer Engine</a>
-      <a href="{{ root }}blogs/index.html">Blogs</a>
+      <a id="replaceRoot" class="brand" href="{{ root }}index.html">Queer Engine</a>
+      <a id="replaceRoot" href="{{ root }}blogs/index.html">Blogs</a>
       <a class="ext" href="https://discord.gg/nVXMEUNG9v" target="_blank" rel="noopener">Discord</a>
       <a class="ext" href="https://youtube.com/@QueerEngine" target="_blank" rel="noopener">YouTube</a>
       <a class="ext" href="https://x.com/QueerEngine" target="_blank" rel="noopener">X</a>
     </nav>
-    <div class="ticker latest"><span><em>Latest blog post: <a href="{{ root }}{{ latest_path }}index.html">{{ latest_title }}</a></em></span></div>
+    <div class="ticker latest"><span><em>Latest blog post: <a id="replaceRoot" href="{{ root }}{{ latest_path }}index.html">{{ latest_title }}</a></em></span></div>
   </div>
 
   {{ content_html }}
@@ -39,7 +39,7 @@
 </body>
 
 <script>
-  if ("{{ root }}" === "runtime") {
+  // if ("{{ root }}" === "runtime") {
     const root = "../".repeat(
       Math.max(0, location.pathname.split("/").filter(Boolean).length - 2)
     );
@@ -55,6 +55,6 @@
 
       element.removeAttribute("id");
     });
-  }
+  // }
 </script>
 </html>
