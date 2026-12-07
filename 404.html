@@ -7,30 +7,6 @@
   <title>Queer Engine</title>
   <meta property="og:title" content="Queer Engine">
   <meta property="og:image" content="https://queer-engine.github.io/website/logo.png">
-  
-  <script>
-    if ("runtime" === "runtime") {
-      const root = "../".repeat(
-        Math.max(
-          0,
-          location.pathname.split("/").filter(Boolean).length - 2
-        )
-      );
-
-      document.querySelectorAll("#replaceRoot").forEach(element => {
-        for (const attribute of ["href", "src"]) {
-          const value = element.getAttribute(attribute);
-
-          if (value) {
-            element.setAttribute(attribute, value.replace("runtime", root));
-          }
-        }
-
-        element.removeAttribute("id");
-      });
-    }
-  </script>
-
   <link id="replaceRoot" rel="icon" href="runtimeicon.png">
   <link id="replaceRoot" rel="stylesheet" href="runtimescripts/theme.css">
   <link id="replaceRoot" rel="stylesheet" href="runtimescripts/mediaplayer.css">
@@ -67,4 +43,24 @@
   <script id="replaceRoot" src="runtimescripts/blogbase.js"></script>
   <script id="replaceRoot" src="runtimescripts/mediaplayer.js"></script>
 </body>
+
+<script>
+  if ("runtime" === "runtime") {
+    const root = "../".repeat(
+      Math.max(0, location.pathname.split("/").filter(Boolean).length - 2)
+    );
+
+    document.querySelectorAll("#replaceRoot").forEach(element => {
+      for (const attribute of ["href", "src"]) {
+        const value = element.getAttribute(attribute);
+
+        if (value) {
+          element.setAttribute(attribute, value.replace("runtime", root));
+        }
+      }
+
+      element.removeAttribute("id");
+    });
+  }
+</script>
 </html>

@@ -7,30 +7,6 @@
   <title>Big Changes - Queer Engine</title>
   <meta property="og:title" content="Big Changes - Queer Engine">
   <meta property="og:image" content="https://queer-engine.github.io/website/logo.png">
-  
-  <script>
-    if ("../../" === "runtime") {
-      const root = "../".repeat(
-        Math.max(
-          0,
-          location.pathname.split("/").filter(Boolean).length - 2
-        )
-      );
-
-      document.querySelectorAll("#replaceRoot").forEach(element => {
-        for (const attribute of ["href", "src"]) {
-          const value = element.getAttribute(attribute);
-
-          if (value) {
-            element.setAttribute(attribute, value.replace("runtime", root));
-          }
-        }
-
-        element.removeAttribute("id");
-      });
-    }
-  </script>
-
   <link id="replaceRoot" rel="icon" href="../../icon.png">
   <link id="replaceRoot" rel="stylesheet" href="../../scripts/theme.css">
   <link id="replaceRoot" rel="stylesheet" href="../../scripts/mediaplayer.css">
@@ -87,4 +63,24 @@ See you in the next blog</p>
   <script id="replaceRoot" src="../../scripts/blogbase.js"></script>
   <script id="replaceRoot" src="../../scripts/mediaplayer.js"></script>
 </body>
+
+<script>
+  if ("../../" === "runtime") {
+    const root = "../".repeat(
+      Math.max(0, location.pathname.split("/").filter(Boolean).length - 2)
+    );
+
+    document.querySelectorAll("#replaceRoot").forEach(element => {
+      for (const attribute of ["href", "src"]) {
+        const value = element.getAttribute(attribute);
+
+        if (value) {
+          element.setAttribute(attribute, value.replace("runtime", root));
+        }
+      }
+
+      element.removeAttribute("id");
+    });
+  }
+</script>
 </html>
