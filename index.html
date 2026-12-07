@@ -7,9 +7,18 @@
   <title>Queer Engine</title>
   <meta property="og:title" content="Queer Engine">
   <meta property="og:image" content="https://queer-engine.github.io/website/logo.png">
-  <link rel="icon" href="./icon.png">
-  <link rel="stylesheet" href="./scripts/theme.css">
-  <link rel="stylesheet" href="./scripts/mediaplayer.css">
+  <script>
+      const root = "./";
+      const siteRoot = root === "runtime" 
+          ? "../".repeat(location.pathname.split("/").filter(Boolean).length - 1)
+          : root;
+
+      document.write(`
+          <link rel="icon" href="${siteRoot}icon.png">
+          <link rel="stylesheet" href="${siteRoot}scripts/theme.css">
+          <link rel="stylesheet" href="${siteRoot}scripts/mediaplayer.css">
+      `);
+  </script>
 </head>
 <body>
   <div class="ticker"><span>queer engine - the engine that makes modding easier than before! 2026</span></div>
@@ -77,8 +86,12 @@
     <a href="https://youtube.com/@QueerEngine" target="_blank" rel="noopener">YouTube</a>
   </footer>
 
-  <script src="./scripts/site.js"></script>
-  <script src="./scripts/blogbase.js"></script>
-  <script src="./scripts/mediaplayer.js"></script>
+  <script>
+    document.write(`
+          <script src="${siteRoot}scripts/site.js"><\/script>
+          <script src="${siteRoot}scripts/blogbase.js"><\/script>
+          <script src="${siteRoot}scripts/mediaplayer.js"><\/script>
+      `);
+  </script>
 </body>
 </html>
