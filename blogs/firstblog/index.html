@@ -7,16 +7,33 @@
   <title>First Engine Blog! - Queer Engine</title>
   <meta property="og:title" content="First Engine Blog! - Queer Engine">
   <meta property="og:image" content="https://queer-engine.github.io/website/logo.png">
+  
   <script>
-      const root = "../../";
-      const siteRoot = root === "runtime" ? "../".repeat(Math.max(0, location.pathname.replace(/\/?[^/]*$/, "").split("/").filter(Boolean).length - 1)) : root;
+    if ("../../" === "runtime") {
+      const root = "../".repeat(
+        Math.max(
+          0,
+          location.pathname.split("/").filter(Boolean).length - 2
+        )
+      );
 
-      document.write(`
-          <link rel="icon" href="${siteRoot}icon.png">
-          <link rel="stylesheet" href="${siteRoot}scripts/theme.css">
-          <link rel="stylesheet" href="${siteRoot}scripts/mediaplayer.css">
-      `);
+      document.querySelectorAll("#replaceRoot").forEach(element => {
+        for (const attribute of ["href", "src"]) {
+          const value = element.getAttribute(attribute);
+
+          if (value) {
+            element.setAttribute(attribute, value.replace("runtime", root));
+          }
+        }
+
+        element.removeAttribute("id");
+      });
+    }
   </script>
+
+  <link id="replaceRoot" rel="icon" href="../../icon.png">
+  <link id="replaceRoot" rel="stylesheet" href="../../scripts/theme.css">
+  <link id="replaceRoot" rel="stylesheet" href="../../scripts/mediaplayer.css">
 </head>
 <body>
   <div class="ticker"><span>queer engine - the engine that makes modding easier than before! 2026</span></div>
@@ -76,12 +93,8 @@ I can probably show off a small teaser of something we've been planning.</p>
     <a href="https://youtube.com/@QueerEngine" target="_blank" rel="noopener">YouTube</a>
   </footer>
 
-  <script>
-    document.write(`
-          <script src="${siteRoot}scripts/site.js"><\/script>
-          <script src="${siteRoot}scripts/blogbase.js"><\/script>
-          <script src="${siteRoot}scripts/mediaplayer.js"><\/script>
-      `);
-  </script>
+  <script id="replaceRoot" src="../../scripts/site.js"></script>
+  <script id="replaceRoot" src="../../scripts/blogbase.js"></script>
+  <script id="replaceRoot" src="../../scripts/mediaplayer.js"></script>
 </body>
 </html>
