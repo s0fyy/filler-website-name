@@ -64,7 +64,7 @@ def render(template, /, **context):
 
 def write_page(dest, template, page_title, site, /, **context):
     depth = len(Path(dest).parent.parts)
-    root = f"{SITE_URL}/tree/gh-pages/" if dest == "404.html" else "../" * depth or "./"
+    root = f"{SITE_URL}/blob/gh-pages/" if dest == "404.html" else "../" * depth or "./"
 
     page_context = {
         **site,
