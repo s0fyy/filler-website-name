@@ -64,7 +64,7 @@ def render(template, /, **context):
 
 def write_page(dest, template, page_title, site, /, **context):
     depth = len(Path(dest).parent.parts)
-    root = "../" * depth or "./"
+    root = "/" if dest == "404.html" else "../" * depth or "./"
 
     page_context = {
         **site,
