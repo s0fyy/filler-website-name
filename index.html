@@ -9,9 +9,7 @@
   <meta property="og:image" content="https://queer-engine.github.io/website/logo.png">
   <script>
       const root = "./";
-      const siteRoot = root === "runtime" 
-          ? "../".repeat(location.pathname.split("/").filter(Boolean).length - 1)
-          : root;
+      const siteRoot = root === "runtime" ? "../".repeat(Math.max(0, location.pathname.replace(/\/?[^/]*$/, "").split("/").filter(Boolean).length - 1)) : root;
 
       document.write(`
           <link rel="icon" href="${siteRoot}icon.png">
